@@ -3,27 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pup Blast</title>
+<title>Pup Blast: Cute Dog Block Puzzle for iPhone</title>
+<meta name="description" content="A cozy block puzzle where every puppy you dig up joins your team. 27 hand-drawn pups, 200 levels, Endless mode. Free on iPhone and iPad.">
+<meta name="apple-itunes-app" content="app-id=6826938640">
+<meta property="og:title" content="Pup Blast: Cute Dog Block Puzzle">
+<meta property="og:description" content="Drop blocks, clear lines, and collect a pack of adorable puppies. Free on iPhone and iPad.">
+<meta property="og:image" content="https://zzakdim.github.io/pupblast/shot1.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
 <style>
-  :root { color-scheme: light dark; --bg: #fffaf3; --ink: #2b2247; --muted: #5d5880; --accent: #d9577a; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #16133a; --ink: #fff7ec; --muted: #b9b2e6; --accent: #ff8fab; } }
+  :root { color-scheme: light dark; --bg: #fffaf3; --ink: #2b2247; --muted: #5d5880; --accent: #d9577a; --card: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16133a; --ink: #fff7ec; --muted: #b9b2e6; --accent: #ff8fab; --card: #231f4d; } }
+  * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-rounded, -apple-system, system-ui, sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 32px max(20px, env(safe-area-inset-left)) 64px; }
-  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px max(20px, env(safe-area-inset-left)) 64px; }
+  header { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+  header img { width: 76px; height: 76px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0; }
   h2 { font-size: 22px; margin: 32px 0 6px; }
-  p, li { color: var(--ink); }
-  i { color: var(--muted); }
   a { color: var(--accent); }
-  nav { display: flex; gap: 18px; margin-bottom: 28px; font-weight: 700; }
+  .muted { color: var(--muted); }
+  .get { display: inline-block; margin: 8px 0 22px; padding: 13px 26px; border-radius: 999px; background: var(--accent); color: #fff;
+    font-weight: 800; text-decoration: none; font-size: 18px; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  .shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .shots img { width: min(60vw, 230px); border-radius: 18px; scroll-snap-align: start; flex: none; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+  ul { padding-left: 22px; }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .more a { display: block; padding: 12px 14px; border-radius: 14px; background: var(--card); text-decoration: none; color: var(--ink); }
+  .more b { color: var(--accent); display: block; }
+  footer { margin-top: 36px; font-size: 15px; }
 </style>
 </head>
 <body><main>
-<nav><a href="./">Pup Blast</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
-<h1>Pup Blast</h1>
-<p>A cozy block puzzle where every pup you dig up joins your team. Free on iPhone.</p>
+<header><img src="icon.png" alt=""><div><h1>Pup Blast</h1><div class="muted">Cute dog block puzzle · free on iPhone and iPad</div></div></header>
+<p>Drop blocks, clear lines, and collect a pack of adorable puppies. Every pup you dig up joins your team and brings a
+special power: fetch new pieces, dig out a corner, or clear the whole board.</p>
+<a class="get" href="https://apps.apple.com/app/id6826938640">Get it free on the App Store</a>
+
+<div class="shots">
+  <img src="shot1.jpg" alt="A block puzzle board with a puppy buddy" loading="lazy">
+  <img src="shot2.jpg" alt="Digging up a new puppy" loading="lazy">
+  <img src="shot3.jpg" alt="The kennel of collected puppies" loading="lazy">
+</div>
+
+<h2>What's inside</h2>
 <ul>
-<li><a href="privacy.html">Privacy policy</a></li>
-<li><a href="support.html">Support</a></li>
+<li>27 hand-drawn pups to find: corgis, pugs, huskies, a shiba named Mochi and many more</li>
+<li>200 levels across 5 worlds, from the Living Room to the Autumn Backyard</li>
+<li>Endless mode with no timer, and a weekly Game Center leaderboard</li>
+<li>Plays offline. Ads are optional rewards, and Remove Ads is a one-time purchase</li>
 </ul>
+
+<h2>More cozy puzzles</h2>
+<div class="more">
+  <a href="https://apps.apple.com/app/id6840511251"><b>Mole Patch</b>Queens-style logic puzzle in a garden</a>
+  <a href="https://apps.apple.com/app/id6843879695"><b>Magic Boba</b>Cozy café drink sorting puzzle</a>
+</div>
+
+<footer class="muted"><a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a></footer>
 </main></body>
 </html>
