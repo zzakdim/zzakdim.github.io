@@ -50,6 +50,8 @@
   // real app never sets it.
   const automated = () => !!(root.navigator && root.navigator.webdriver);
   // opts: { app: 'pupblast', version, testMode: () => bool, context: () => ({...}), onResume,
+  //         leave: () => ({ screen, level, ... }): where the player is, sent as 'app_leave' whenever the app goes to the
+  //         background, with the seconds since the session began. The last one an install sends is where it stopped,
   //         install: { id, since } to reuse an existing install record (so old installs keep their start day),
   //         endpoint (tests), storage (tests), fetch (tests) }
   function create(opts) {
@@ -72,6 +74,7 @@
     }
     const user = sha256(`${rec.id}:${app}:home`);
     let sessionID = rand();
+    let began = Date.now();
     let queue = [];
     try { queue = JSON.parse(get(QUEUE_KEY) || '[]'); } catch (e) { queue = []; }
     if (!Array.isArray(queue)) queue = [];
@@ -130,9 +133,16 @@
     // The app can sit in the background for days without reloading: coming back after half an hour away
     // starts a new session and calls onResume (e.g. to log app_open). Going to the background sends the queue.
     let hiddenAt = 0;
+    function left() {
+      if (!o.leave) return;
+      let where = {};
+      try { where = o.leave() || {}; } catch (e) { /* the game is still starting up */ }
+      const secs = Math.round((Date.now() - began) / 1000);
+      track('app_leave', { ...where, secs, _value: secs });
+    }
     if (root.document && root.document.addEventListener) root.document.addEventListener('visibilitychange', () => {
-      if (root.document.visibilityState === 'hidden') { hiddenAt = Date.now(); flush(true); return; }
-      if (hiddenAt && Date.now() - hiddenAt > RESUME_MS) { sessionID = rand(); if (o.onResume) o.onResume(); }
+      if (root.document.visibilityState === 'hidden') { hiddenAt = Date.now(); left(); flush(true); return; }
+      if (hiddenAt && Date.now() - hiddenAt > RESUME_MS) { sessionID = rand(); began = Date.now(); if (o.onResume) o.onResume(); }
       hiddenAt = 0;
     });
     if (queue.length) schedule();
@@ -375,6 +385,8 @@ function make(S) {
   }
   /* A player's very first run is a guided one: it starts with one pick and one power, and the rest arrives a level at a time. */
   const GUIDE = { wall: 2, chest: 3, paths: 3 }, shows = (s, what) => !s.run || !s.run.guide || s.run.level >= GUIDE[what];
+  /* Its first two castles are smaller, so that a first win doesn't take four minutes (tools/newcomer.js). */
+  const FIRST = [0.7, 0.8];
   function create(seed, beach, captain, heat, power, guide) {
     const s = S.create(seed); heat = whole(heat, 0, MUTATIONS.length) ? heat : 0;
     captain = CAPTAINS[captain] ? captain : null; const first = captain === 'shelly' ? 'hermit' : 'nipper', full = captain === 'gus' ? 310 : 620;
@@ -425,7 +437,7 @@ function make(S) {
     if (has(s, 0, 'flood') || has(s, 1, 'flood')) rules.low = rules.first = 12;
     delete s.boss; Object.assign(s, S.create(s.rng, { rules, boss: f.boss, mult1: f.mult }));
     const [p, q] = s.sides; r.mods[1] = f.mods; r.ranks[1] = f.ranks;
-    p.shells = q.shells = Math.max(p.shells, 85); deck(s, p); p.tier = r.tier; p.hp = r.hp; p.max = r.max; q.hand = f.hand.slice(); q.tier = Math.min(3, Math.floor(r.level / 3)); q.hp = q.max = f.hp;
+    p.shells = q.shells = Math.max(p.shells, 85); deck(s, p); p.tier = r.tier; p.hp = r.hp; p.max = r.max; q.hand = f.hand.slice(); q.tier = Math.min(3, Math.floor(r.level / 3)); q.hp = q.max = Math.round(f.hp * (r.guide && FIRST[r.level - 1] || 1));
     if (r.fate) r.fate[1] = 0; r.chest = false; r.guard = r.level < RALLY_FROM ? null : [p.hp - p.max / 3, q.hp - q.max / 3]; r.sent = [0, 0]; r.cannon = [8, 8]; r.gulls = [0, 1].map(() => ({ wait: 9, hover: 0, x: 0, y: 0, to: 0 }));
   }
   /* Five cards show at a time. In a bigger deck, a card that was just sent goes to the back of the line. */
@@ -2054,6 +2066,9 @@ if (!open && (myRuns().some(r => r.levels >= 4) || (saved && saved.s.run.level >
 // real data; the web prototype sends test data, which the dashboard keeps apart.
 const Stats = (() => { try { const cap = window.Capacitor; return window.HomeAnalytics ? window.HomeAnalytics.create({ app: 'wrackline', version: '1.1',
   testMode: () => !(cap && cap.isNativePlatform && cap.isNativePlatform()), onResume: () => track('app_open', { resumed: true }),
+  // Where someone was when they left the app (home-analytics.js sends it as app_leave).
+  leave: () => ({ screen: SCREENS.find(p => !$(p).hidden) || mode, level: s && s.run ? s.run.level : null, t: s ? Math.round(s.t) : null, sent: s ? s.sides[0].stats.sent : null,
+    castle: s ? Math.round(s.sides[0].hp / s.sides[0].max * 100) : null, theirs: s ? Math.round(s.sides[1].hp / s.sides[1].max * 100) : null }),
   context: () => ({ beach }) }) : null; } catch (e) { return null; } })();
 function track(event, params) { try { if (Stats) Stats.track(event, params || {}); } catch (e) { /* never break the game */ } }
 const matchKind = () => (day ? 'daily' : 'quick');
