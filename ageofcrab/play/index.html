@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Age of Crab: play the free demo</title>
+<meta name="description" content="Two sandcastles, one beach, and a tide that sweeps small creatures home. Send crabs, build a breakwater, knock down the other castle. Free to play in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#7a4f3c">
+<link rel="canonical" href="https://zzakdim.github.io/ageofcrab/play/">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Age of Crab"><meta property="og:url" content="https://zzakdim.github.io/ageofcrab/play/">
+<meta property="og:title" content="Age of Crab: play the free demo"><meta property="og:description" content="Two sandcastles, one beach, and a tide that sweeps small creatures home. Send crabs, build a breakwater, knock down the other castle. Free to play in your browser.">
+<meta property="og:image" content="https://zzakdim.github.io/ageofcrab/play/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Crabs marching up a pixel-art beach between two sandcastles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=79e0551d">
+</head><body data-mode="title">
+<main id="app">
+  <header id="top">
+    <div class="side you"><div class="who"><b>You</b><span id="hn0">620</span></div><div class="hp"><u></u><i id="hp0"></i></div></div>
+    <div id="tide"><i id="tideF"></i><span id="tideI"></span><b id="tideN">22</b><small id="tideL">Tide</small></div>
+    <div class="side foe"><div class="who"><span id="hn1">620</span><b id="foe">Rival</b></div><div class="hp"><u></u><i id="hp1"></i></div></div>
+  </header>
+  <div id="stage"><canvas id="sea" role="img" aria-label="The beach between two sandcastles"></canvas>
+    <button id="pauseB" class="chip" aria-label="Pause"><svg viewBox="0 0 8 8" width="16" height="16" shape-rendering="crispEdges"><path d="M1 1h2v6H1zM5 1h2v6H5z"/></svg></button>
+    <button id="speedB" class="chip">1x</button>
+    <span id="next" hidden></span><span id="crowd" aria-label="Creatures on the beach" hidden></span>
+    <button id="pailB" class="chip"><i></i><span></span><b></b></button>
+    <div id="bubble" role="status"></div>
+  </div>
+  <footer id="dock">
+    <div class="row">
+      <div id="purse"><span id="shellI"></span><div><b id="shells">55</b><small id="rate">+4.3/s</small></div></div>
+      <button id="growB"><i id="grF"></i><span id="grW">Grow castle</span><b id="grN">Shell Fort</b><span class="cost" id="grK">80</span></button>
+      <p id="goal" hidden>Knock down their castle to win</p>
+      <button id="wallB" aria-label="Breakwater, 45 shells. Shelters the creatures behind it from the tide."><em></em><b>Breakwater</b><span class="cost">45</span></button>
+    </div>
+    <div id="hand"></div>
+  </footer>
+  <div id="banner" role="status" hidden></div>
+  <div id="arrow" aria-hidden="true" hidden><svg viewBox="0 0 11 10" width="44" height="40" shape-rendering="crispEdges"><path fill="#2a1a2e" d="M3 0h5v4h3v2h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V4h3z"/><path fill="#ffc83d" d="M4 1h3v4h3H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5h2z"/></svg></div>
+
+  <section id="title" class="veil">
+    <h1 id="logo" aria-label="Age of Crab"></h1>
+    <p class="lead">Two sandcastles, one beach. The tide sweeps small creatures home and leaves shells behind.</p>
+    <div class="panel"><button class="btn main" id="toRun"><b>Play now</b><span id="runN"></span></button><div id="beaches" class="two" role="group" aria-label="Pick a beach"></div><div class="two"><button class="btn" id="toQuick"><b>Quick match</b><span>One castle, one fight</span></button><button class="btn" id="toDaily"><b>Daily Tide</b><span id="dayS"></span></button><button class="btn" id="toBook">Creatures</button><button class="btn snd">Sound on</button></div><p class="fine"><a class="store" data-place="title" href="https://apps.apple.com/app/id6851340672" target="_blank" rel="noopener">Full game on iPhone</a><a href="https://zzakdim.github.io/ageofcrab/privacy.html" target="_blank" rel="noopener">Privacy</a></p></div>
+  </section>
+  <section id="quick" class="veil" hidden><div class="panel"><h2>Quick match</h2><div id="qFoe" class="foeCard"></div><p id="qT"></p><p id="qR"></p><button class="btn main" id="qGo">Start</button><div class="two"><button class="btn" id="qNew">Someone else</button><button class="btn home">Back</button></div></div></section>
+  <section id="runS" class="sheet" hidden><header><button class="btn home">Back</button><b>Tide Run</b><span id="runB"></span></header><div id="runM"><p id="runP">Beat a castle, pick an upgrade, meet the next opponent. Damage to your castle carries over.</p>
+    <div id="caps" role="group" aria-label="Pick a captain"></div><p id="capT"></p><div id="pows" role="group" aria-label="Pick a power"></div><p id="powT"></p><div id="muts" role="group" aria-label="Mutations"></div><p id="mutT"></p><div id="coast" class="two" role="group" aria-label="Pick a beach"></div><button class="btn main" id="runGo"></button><button class="btn" id="runNew">Start a new run</button><div id="nick"><span>Playing as <b id="nickN"></b></span><button class="btn" id="nickB">New name</button></div><h2 id="botH">Castles in bottles</h2><div id="bot"><p id="botP"></p><div class="two"><button class="btn" id="botSend">Send my best</button><button class="btn" id="botAsk">Open a bottle</button></div><form id="botF" hidden><input id="botI" aria-label="Paste a bottle" placeholder="Paste the message here" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn main">Open</button></form><pre id="botT" hidden></pre></div><h2 id="brdT">Leaderboard</h2><p id="brdP"></p><ol id="brd"></ol><h2 class="lists">Pairs that join</h2><div id="fus" class="charms lists"></div><h2 class="lists">Charms you can find</h2><div id="chs" class="charms lists"></div></div></section>
+  <section id="take" class="veil" hidden><div class="panel"><h2 id="tkT"></h2><p id="tkP"></p><div id="tkC" class="three"></div><div class="two" id="tkB"><button class="btn" id="tkR"></button><button class="btn" id="tkS"></button></div></div></section>
+  <section id="stall" class="veil" hidden><div class="panel"><h2>Beach stall</h2><p id="stP"></p><div id="stC"></div><p id="stH"></p><div id="stD" class="deck"></div><div class="two" id="stB"><button class="btn" id="stCut"></button><button class="btn main" id="stGo">Leave</button></div></div></section>
+  <section id="vs" class="veil" hidden><div class="panel"><h2 id="vsT"></h2><div id="vsP" class="two"></div><div id="vsF" class="foeCard"></div><div id="vsH" class="deck"></div><p id="vsB"></p><div id="vsC" class="charms"></div><p id="vsW"></p><div id="vsY"><span>Your castle</span><div class="hp"><i></i></div><b></b></div><button class="btn main" id="vsGo">Fight</button><button class="btn" id="vsNo">Save and leave</button></div></section>
+  <section id="book" class="sheet" hidden><header><button class="btn home">Back</button><b>Creatures</b><button class="btn" id="help">Replay tips</button></header><div id="list"></div></section>
+  <section id="daily" class="veil" hidden><div class="panel"><h2 id="dyT"></h2><p id="dyD"></p><div id="dyF"></div><ul id="dyW"></ul><p id="dyB"></p><div id="week"></div><button class="btn main" id="dyGo">Start</button><button class="btn home">Back</button></div></section>
+  <section id="grow" class="veil" hidden><div class="panel"><h2 id="grT">Raise your castle</h2><p>One new creature joins you for this match. Your castle gets tougher too.</p><div id="grC"></div><button class="btn" id="later">Not yet</button></div></section>
+  <section id="pause" class="veil" hidden><div class="panel"><h2>Paused</h2><div id="build" class="charms"></div><button class="btn main" id="resume">Keep playing</button><div class="two" id="pzT"><button class="btn snd">Sound on</button><button class="btn" id="restart">Start over</button></div><button class="btn" id="quit">Leave match</button></div></section>
+  <section id="over" class="veil" hidden><div class="panel"><div id="ovStars"></div><h2 id="ovT">The beach is yours</h2><p id="ovP"></p><div id="ovU"></div><div id="ovS"></div><div id="ovShare"><pre id="shareT"></pre><button class="btn main" id="shareB">Copy result</button></div><button class="btn" id="ovBottle" hidden>Send it in a bottle</button><button class="btn main" id="ovNext">Next player</button><button class="btn" id="again">Play again</button><button class="btn" id="home">Back</button></div></section>
+<section id="end" class="veil" tabindex="-1" hidden><div class="panel"><div id="endArt"></div><h2 id="endT"></h2><p id="endP"></p>
+    <ul><li><b id="nU"></b>creatures</li><li><b id="nC"></b>charms</li><li><b id="nP"></b>captains</li></ul>
+    <a class="btn main store" data-place="end" href="https://apps.apple.com/app/id6851340672" target="_blank" rel="noopener"><b>Get the full game</b><span>Free on the App Store</span></a>
+    <p class="elsewhere">It is on iPhone only for now.</p>
+    <button class="btn" id="endAgain"></button></div></section>
+  <a class="btn store" id="vsStore" data-place="opponent" href="https://apps.apple.com/app/id6851340672" target="_blank" rel="noopener">Full game, free on iPhone</a>
+  <a class="btn store" id="pzStore" data-place="pause" href="https://apps.apple.com/app/id6851340672" target="_blank" rel="noopener">Full game, free on iPhone</a>
+</main>
+<aside id="keys" aria-label="Keyboard"><h2>Keys</h2><dl><dt>1-5</dt><dd>Send a creature</dd><dt>V</dt><dd>Throw the bucket</dd><dt>B</dt><dd>Breakwater</dd><dt>G</dt><dd>Buy a charm</dd><dt>P</dt><dd>Pause</dd></dl></aside>
+<aside id="phone"><h2>Full game on iPhone</h2><img src="qr.svg" alt="QR code for Age of Crab on the App Store"><p>Point your phone's camera here.</p><a class="btn main store" data-place="side" href="https://apps.apple.com/app/id6851340672" target="_blank" rel="noopener">App Store</a></aside>
+<div id="turn">Turn your phone upright to play.</div>
+
+<script src="game.js?v=1c084a9f"></script>
+</body></html>
